@@ -1,0 +1,41 @@
+# SSH Config Template
+# Copy to ~/.ssh/config and customize
+
+# Mac Mini Configuration
+Host macmini
+    HostName 192.168.1.100          # Replace with your Mac Mini IP
+    User yourusername                # Replace with your username
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    Compression yes
+
+# Optional: MacBook Pro
+Host macbook-pro
+    HostName 192.168.1.101
+    User yourusername
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+
+# Optional: Work Mac
+Host work-mac
+    HostName 192.168.1.102
+    User workuser
+    IdentityFile ~/.ssh/id_work
+    ServerAliveInterval 60
+
+# Global settings for all hosts
+Host *
+    UseKeychain yes
+    AddKeysToAgent yes
+    # Disable DNS lookup for faster connections
+    UseDNS no
+    # Disable GSSAPI for faster connections
+    GSSAPIAuthentication no
+    # Use faster ciphers
+    Ciphers aes128-gcm@openssh.com,aes256-gcm@openssh.com
+
+# Usage:
+#   ssh macmini
+#   scp file.txt macmini:~/
+#   ssh macbook-pro 'ls -la'
